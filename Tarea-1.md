@@ -143,5 +143,8 @@ Cómo organizar el cableado en proyectos electrónicos - Consejos prácticos par
 ### 6. Interrupciones en Arduino IDE:
 [**Uso de interrupciones en Arduino IDE**](https://www.luisllamas.es/que-son-y-como-usar-interrupciones-en-arduino/)
 
-### 7. Introducción a la programación de Arduino en MATLAB:
+### 7. Programación de Arduino en MATLAB:
 [Introducción a la programación de Arduino en MATLAB](https://es.mathworks.com/discovery/arduino-programming-matlab-simulink.html)
+
+### 8. Introducción a la programación en Arduino Mediante MATLAB/Simulink:
+[Introducción a la programación en Arduino Mediante MATLAB/Simulink](https://duinobasedlearning.github.io/P0_es.html)
