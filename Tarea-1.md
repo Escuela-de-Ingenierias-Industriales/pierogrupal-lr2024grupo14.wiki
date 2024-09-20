@@ -118,7 +118,7 @@ Ventajas del uso de Simulink para la programación en Arduino:
 * Modificación fácil de algoritmos para su ejecución en otras plataformas de hardware comerciales de bajo coste
 
 
-#Programación en Arduino Mediante Matlab y Simulink
+# Programación en Arduino Mediante Matlab y Simulink
 Para empezar a operar nuestro Arduino en el software de Matlab deberemos instalarnos dos paquetes de soporte. Para ello realizaremos los tres siguientes pasos.
 1. Abriremos el software Matlab
 2. Accederemos a “Home”  > "Adds-Ons" > "Get Adds-Ons"
