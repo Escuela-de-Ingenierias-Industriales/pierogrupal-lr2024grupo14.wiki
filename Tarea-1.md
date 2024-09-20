@@ -1,6 +1,6 @@
 # Estudio de las Partes del Robot PIERO: Dispositivos y Cableado
 
-###  En esta etapa inicial de la investigación sobre el robot PIERO, me he dedicado a explorar de manera detallada los elementos fundamentales y la instalación del cableado requerido para ensamblar y operar el robot. Me impresionó especialmente cómo cada dispositivo es crucial para el movimiento y la interacción del robot con su entorno, y cómo, a pesar de su aparente complejidad con el robot visto en clase, su cableado y conexión son bastante sencillos.
+###  En esta etapa inicial de la investigación sobre el robot PIERO, nos hemos dedicado a explorar de manera detallada los elementos fundamentales y la instalación del cableado requerido para ensamblar y operar el robot. Me impresionó especialmente cómo cada dispositivo es crucial para el movimiento y la interacción del robot con su entorno, y cómo, a pesar de su aparente complejidad con el robot visto en clase, su cableado y conexión son bastante sencillos.
 
 ## Componentes Principales del Robot PIERO
 ![motor con rueda](https://github.com/user-attachments/assets/fc06e6f1-2265-43b0-b6dc-e3e6b4f56709)
