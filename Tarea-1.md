@@ -118,6 +118,34 @@ Ventajas del uso de Simulink para la programación en Arduino:
 * Modificación fácil de algoritmos para su ejecución en otras plataformas de hardware comerciales de bajo coste
 
 
+*Programación en Arduino Mediante Matlab y Simulink
+Para empezar a operar nuestro Arduino en el software de Matlab deberemos instalarnos dos paquetes de soporte. Para ello realizaremos los tres siguientes pasos.
+-	Abriremos el software Matlab
+-	Accederemos a “Home”  > "Adds-Ons" > "Get Adds-Ons"
+-	Instalamos los dos siguientes Adds-Ons:
+ 
+Una vez instalados, separaremos la configuración de nuestro Arduino dependiendo de si utilizamos Matlab o Simulink
+Matlab
+Para establecer la conexión entre Matlab y nuestra placa deberemos poner el siguiente comando: 
+a = arduino()  Se utilizará si hemos conectado al ordenador un hardware Arduino oficial
+
+a = arduino('COM3','Uno')  Se utilizara si el hardware no es oficial. ## “COM3” es el puerto del ordenador y “Uno” es el modelo del hardware.
+
+Los comandos que nos dan los “adds-ons” instalados son los siguientes
+ 
+
+**Simmulink
+Para establecer la conexión entre Simulink y nuestra placa deberemos pulsar el botón “Model Configuration Parameters Button”
+ 
+Una vez dentro, accedemos a la pestaña “Hardware Implementation” y rellenamos el hueco de “Hardware Board” con el nombre de nuestra placa.
+
+Para simular nuestro proyecto en Simulink deberemos elegir el modo de simulación externo (para ejecutar nuestro programa en el hardware Arduino). Deberemos poner también el tiempo de simulación en infinito.
+ 
+Para transferir nuestro código a la placa Arduino (evitando la necesidad de que la placa no tenga que estar siempre conectada a Simulink)
+ 
+
+
+
 ***
 
 ## Bibliografia:
