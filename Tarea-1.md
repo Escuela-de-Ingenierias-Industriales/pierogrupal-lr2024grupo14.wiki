@@ -47,6 +47,79 @@
 
 **En resumen, esta investigación me ayudó a comprender cómo la selección y conexión correcta de los componentes afecta directamente el rendimiento y el funcionamiento del robot PIERO. Cada componente del robot realiza una función específica y todos los elementos deben estar conectados con el cableado correcto para garantizar el funcionamiento óptimo del robot.**
 
+
+***
+
+# Estudio de la programación IDE del Arduino Mega (Interrupciones, lectura encoders)
+### Arduino dispone de dos tipos de eventos en los que definir interrupciones. Por un lado tenemos las interrupciones de timers. Por otro lado, tenemos las interrupciones de hardware, que responden a eventos ocurridos en ciertos pines físicos.
+
+Dentro de las interrupciones de hardware, que son las que nos ocupan en esta entrada, Arduino es capaz de detectar los siguientes eventos.
+
+* <RISING>, ocurre en el flanco de subida de <LOW> a <HIGH>
+* <FALLING>, ocurre en el flanco de bajada de <HIGH> a <LOW>
+* <CHANGING>, ocurre cuando el pin cambia de estado (rising + falling)
+* <LOW>, se ejecuta continuamente mientras está en estado <LOW>
+
+Los pines susceptibles de generar interrupciones varían en función del modelo de Arduino. El Arduino Mega dispone de 6 interrupciones, en los pines 2, 3, 21, 20, 19 y 18 respectivamente.
+
+![Arduino-Mega-Pinout](https://github.com/user-attachments/assets/f010aa3b-ab0f-4f4c-bba4-5fd6604493bb)
+
+
+![Captura de pantalla 2024-09-20 115055](https://github.com/user-attachments/assets/7a1aa8af-6413-42d4-9da1-ab5a1161969c)
+
+
+## Función ISR
+La función asociada a una interrupción se denomina ISR (Interruption Service Routines) y, por definición, tiene que ser una función que no recibe nada y no devuelva nada.
+Dos ISR no pueden ejecutarse de forma simultánea. En caso de dispararse otra interrupción mientras se ejecuta una ISR, la función ISR se ejecuta una a continuación de otra. Al diseñar una ISR debemos mantener el menor tiempo de ejecución posible.
+Frecuentemente la función de la ISR se limitará a activar un flag, incrementar un contador, o modificar una variable. Esta modificación será atendida posteriormente en el hilo principal, cuando sea oportuno.
+
+Para poder modificar una variable externa a la ISR dentro de la misma debemos declararla como “volatile”. El indicador “volatile” indica al compilador que la variable tiene que ser consultada siempre antes de ser usada, dado que puede haber sido modificada de forma ajena al flujo normal del programa.
+
+Las interrupciones tienen efectos en la medición del tiempo de Arduino, tanto fuera como dentro de la ISR, porque Arduino emplea interrupciones de tipo Timer para actualizar la medición del tiempo.
+Durante la ejecución de una interrupción Arduino no actualiza el valor de la función millis y micros.
+
+Dentro de la ISR el resto de interrupciones están desactivadas. Esto supone:
+* La función millis no actualiza su valor, por lo que no podemos utilizarla para medir el tiempo dentro de la ISR. 
+* Como consecuencia, la función delay() no funciona, ya que basa su funcionamiento en la función millis().
+* La función micros() actualiza su valor dentro de una ISR, pero empieza a dar mediciones de tiempo inexactas pasado el rango de 500us.
+* En consecuencia, la función <delayMicroseconds> funciona en ese rango de tiempo, aunque debemos evitar su uso porque no deberíamos introducir esperas dentro de una ISR.
+
+## Creación de interrupciones en Arduino
+Para definir una interrupción en Arduino usamos la función:
+<attachInterrupt(interrupt, ISR, mode);>
+
+Donde interrupt es el número de la interrupción que estamos definiendo, ISR la función de callback asociada, y mode una de las opciones disponibles (FALLING, RISING, CHANGE y LOW).
+No obstante, es más limpio emplear la función digitalPinToInterrupt(), que convierte un Pin a la interrupción equivalente.
+<attachInterrupt(digitalPinToInterrupt(pin), ISR, mode);>
+
+Otras funcionas interesantes para la gestión de interrupciones son:
+* <DetachInterrupt(interrupt)>, anula la interrupción.
+* <NoInterrupts()>, desactiva la ejecución de interrupciones hasta nueva orde.
+* <Interrupts()>, reactiva las interrupciones.
+
+
+***
+# Estudio del Arduino Mega 2560 para su programación con Simulink: librería y entorno específico
+## Lectura, escritura y análisis de datos de los sensores de Arduino
+El [paquete de soporte de MATLAB para Arduino](https://es.mathworks.com/hardware-support/arduino.html) permite escribir programas de MATLAB que leen y escriben datos en los dispositivos Arduino y otros dispositivos conectados, tales como Adafruit Motor Shield, I2C y SPI.
+
+Ventajas del uso de MATLAB para la programación en Arduino:
+* Lectura y escritura de datos de sensor de forma interactiva sin necesidad de esperar a la compilación del código
+* [Análisis](https://es.mathworks.com/products/matlab/data-analysis.html) de los datos de sensor mediante miles de funciones prediseñadas para el procesamiento de señales, el [aprendizaje automático](https://es.mathworks.com/solutions/machine-learning.html), el [modelado matemático](https://es.mathworks.com/solutions/mathematical-modeling.html), etc.
+* Visualización rápida de los datos gracias a la amplia gama de [tipos de gráficos](https://es.mathworks.com/products/matlab/plot-gallery.html) de MATLAB
+
+Con Simulink Support Package for Arduino, puede desarrollar el algoritmo en Simulink y desplegar en Arduino con generación de código automática. Luego, el procesamiento se realiza en el dispositivo Arduino.
+
+Ventajas del uso de Simulink para la programación en Arduino:
+
+* [Desarrollo y simulación de los algoritmos en Simulink](https://es.mathworks.com/products/simulink.html) y uso de la generación automática de código para ejecutarlos en el dispositivo
+* Incorporación de rutinas de procesamiento de señales, [diseño de control](https://es.mathworks.com/discovery/control-design-software.html), [lógica de estados](https://es.mathworks.com/products/stateflow.html) y otras rutinas avanzadas de matemáticas e ingenierí­a en los proyectos de hardware
+* Ajuste y optimización interactivos de parámetros mientras el algoritmo se ejecuta en el dispositivo
+* Modificación fácil de algoritmos para su ejecución en otras plataformas de hardware comerciales de bajo coste
+
+
+***
+
 ## Bibliografia:
 ### 1. Motores, Arduino y Drivers:
 [**Guía sobre motores DC y controladores L298N**](https://projecthub.arduino.cc/lakshyajhalani56/l298n-motor-driver-arduino-motors-motor-driver-l298n-7e1b3b) - Explica cómo conectar y programar motores DC utilizando el driver L298N con Arduino. 
@@ -66,3 +139,9 @@ Cómo organizar el cableado en proyectos electrónicos - Consejos prácticos par
 
 ### 5. Información General sobre Arduino y Proyectos DIY:
 [**Instructables**](https://www.instructables.com/) - Amplia colección de guías paso a paso para proyectos de robótica y electrónica, incluyendo ejemplos específicos de robots móviles.
+
+### 6. Interrupciones en Arduino IDE:
+[**Uso de interrupciones en Arduino IDE**](https://www.luisllamas.es/que-son-y-como-usar-interrupciones-en-arduino/)
+
+### 7. Introducción a la programación de Arduino en MATLAB:
+[Introducción a la programación de Arduino en MATLAB](https://es.mathworks.com/discovery/arduino-programming-matlab-simulink.html)
