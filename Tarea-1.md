@@ -44,3 +44,23 @@
 **Baterías y Sistema de Alimentación**: Las baterías se conectan al Arduino y a los motores a través de un sistema de distribución de energía que incluye un interruptor y un voltímetro. Esto no solo facilita el encendido y apagado del robot, sino que también permite monitorear la salud de la batería en todo momento.
 
 **En conclusión, este estudio me ha permitido comprender cómo la correcta selección y conexión de los componentes afecta directamente al rendimiento y funcionalidad del robot PIERO. Cada parte del robot tiene un propósito específico, y la integración de todos los dispositivos mediante un cableado adecuado es crucial para que el robot funcione de manera óptima.**
+
+## Bibliografia:
+### 1. Motores, Arduino y Drivers:
+[**Guía sobre motores DC y controladores L298N**](https://projecthub.arduino.cc/lakshyajhalani56/l298n-motor-driver-arduino-motors-motor-driver-l298n-7e1b3b) - Explica cómo conectar y programar motores DC utilizando el driver L298N con Arduino. 
+
+[**Arduino Mega 2560 Documentation**](https://docs.arduino.cc/hardware/mega-2560/) - Página oficial de Arduino, donde encontrarás las especificaciones y guías para trabajar con el Arduino Mega. 
+
+### 2. Sensores de Distancia:
+
+[**Sensores Ultrasonidos con Arduino**](https://naylampmechatronics.com/blog/10_tutorial-de-arduino-y-sensor-ultrasonico-hc-sr04.html)- Explicación detallada de cómo funcionan los sensores de ultrasonidos y su integración con Arduino. 
+
+### 3. Baterías y Alimentación:
+[**Tipos y uso de baterías 18650 **](https://skygenius.cc/blogs/guides/beginners-guide-18650-battery?srsltid=AfmBOorltFzc_VGom9RdwE47hbEklJcBX6SuqdwlftXqpqc8sxrLYe-i)- Información sobre el uso de baterías 18650, su carga y mantenimiento. Guía sobre Cargadores y Uso de Baterías en Proyectos Electrónicos. 
+
+### 4. Cableado y Conexiones:
+[**Conexión y uso de cables Du Pont**](https://www.instructables.com/Fitting-Dupont-Connectors/) - Explicación sobre cómo utilizar estos cables para conectar los componentes de tu robot.
+Cómo organizar el cableado en proyectos electrónicos - Consejos prácticos para mantener el cableado ordenado y evitar problemas. 
+
+### 5. Información General sobre Arduino y Proyectos DIY:
+[**Instructables**](https://www.instructables.com/) - Amplia colección de guías paso a paso para proyectos de robótica y electrónica, incluyendo ejemplos específicos de robots móviles.
