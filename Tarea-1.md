@@ -131,7 +131,7 @@ Ventajas del uso de Simulink para la programación en Arduino:
 [**Sensores Ultrasonidos con Arduino**](https://naylampmechatronics.com/blog/10_tutorial-de-arduino-y-sensor-ultrasonico-hc-sr04.html)- Explicación detallada de cómo funcionan los sensores de ultrasonidos y su integración con Arduino. 
 
 ### 3. Baterías y Alimentación:
-[**Tipos y uso de baterías 18650 **](https://skygenius.cc/blogs/guides/beginners-guide-18650-battery?srsltid=AfmBOorltFzc_VGom9RdwE47hbEklJcBX6SuqdwlftXqpqc8sxrLYe-i)- Información sobre el uso de baterías 18650, su carga y mantenimiento. Guía sobre Cargadores y Uso de Baterías en Proyectos Electrónicos. 
+[**Tipos y uso de baterías 18650**](https://skygenius.cc/blogs/guides/beginners-guide-18650-battery?srsltid=AfmBOorltFzc_VGom9RdwE47hbEklJcBX6SuqdwlftXqpqc8sxrLYe-i)- Información sobre el uso de baterías 18650, su carga y mantenimiento. Guía sobre Cargadores y Uso de Baterías en Proyectos Electrónicos. 
 
 ### 4. Cableado y Conexiones:
 [**Conexión y uso de cables Du Pont**](https://www.instructables.com/Fitting-Dupont-Connectors/) - Explicación sobre cómo utilizar estos cables para conectar los componentes de tu robot.
