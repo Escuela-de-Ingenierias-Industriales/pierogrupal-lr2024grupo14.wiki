@@ -1,31 +1,31 @@
 # Estudio de las Partes del Robot PIERO: Dispositivos y Cableado
 
-###  En esta etapa inicial de la investigación sobre el robot PIERO, me he dedicado a explorar de manera detallada los elementos fundamentales y la instalación del cableado requerido para ensamblar y operar el robot. Me impresionó especialmente cómo cada dispositivo es crucial para el movimiento y la interacción del robot con su entorno, y cómo su conexión, sorprendentemente sencilla, contrastaba con la aparente complejidad del robot visto en clase.
+###  En esta etapa inicial de la investigación sobre el robot PIERO, me he dedicado a explorar de manera detallada los elementos fundamentales y la instalación del cableado requerido para ensamblar y operar el robot. Me impresionó especialmente cómo cada dispositivo es crucial para el movimiento y la interacción del robot con su entorno, y cómo, a pesar de su aparente complejidad con el robot visto en clase, su cableado y conexión son bastante sencillos.
 
 ## Componentes Principales del Robot PIERO
 ![motor con rueda](https://github.com/user-attachments/assets/fc06e6f1-2265-43b0-b6dc-e3e6b4f56709)
 
-**-Motores con Ruedas (x2)**: Los motores son de 12V y 170 RPM y son del tipo DC.Estos motores son fundamentales para el desplazamiento del robot y constituyen la base de su sistema de movimiento.Elegir los motores apropiados es crucial, ya que cualquier cambio en el voltaje ola velocidad (RPM) puede impactar el funcionamiento del robot.El ensamblaje de los motores con ruedas garantiza tracción y estabilidad, pero en nuestro caso añadiremos ruedas caster/locas para aumentar la estabilidad
+**-Motores con Ruedas (x2)**: Los motores son de corriente continua de 12V y 170 RPM. Estos motores son fundamentales para el desplazamiento del robot y conforman la base de su sistema de movimiento. Elegir los motores apropiados es crucial, ya que cualquier cambio en el voltaje o la velocidad puede impactar en el funcionamiento del robot. El ensamblaje de los motores con ruedas garantiza tracción y estabilidad, a pesar de eso, en nuestro caso añadiremos ruedas caster o locas para aumentar la estabilidad aún más.
 
 ![lca1010a](https://github.com/user-attachments/assets/0c6cc2c1-5139-4d9e-a8e4-08744dde88be)
 
-**-Arduino Mega 2560**: Funciona como el cerebro de la máquina.La característica más destacada del Arduino Mega 2560 es su habilidad para controlar numerosas entradas y salidas gracias a su amplia cantidad de pines.Esto posibilita la conexión sin dificultades de múltiples sensores y actuadores.Es esencial que el chip de comunicaciones sea cuadrado, según las especificaciones, huho que buscarlo cuidadosamente en aliexpress, ya que algunos chips de modelos diferentes podrían no ser compatibles con ciertas librerías o programas
+**-Arduino Mega 2560**: Funciona como el cerebro del robot. La característica más destacada del Arduino Mega 2560 es su habilidad para controlar numerosas entradas y salidas gracias a gran abanico de pines. Esto posibilita la conexión sin dificultades de múltiples sensores y actuadores. Lo importante a la hora de comprarlo es fijarse en el chip de comunicaciones, que tiene que ser cuadrado según las especificaciones, ya que algunos chips de modelos diferentes podrían no ser compatibles con ciertas librerías o programas.
 
 
 ![driver](https://github.com/user-attachments/assets/97a91e1a-5f60-451e-8ca8-12479732a0c2)
 
-**-Driver de Potencia L298N**: Este elemento tiene la responsabilidad de manejar los motores. Actúa como un puente H que proporciona control de velocidad y rotación del motor mediante PWM (modulación de ancho de pulso).Una curiosidad es que aunque solo necesitas uno, es una buena idea hacerte con 5 porque suelen ser más económicos y se pueden utilizar como recambio en caso de fallo, aunque no creo que sea realmente necesario en nuestro caso.
+**-Driver de Potencia L298N**: Este elemento tiene la responsabilidad de manejar los motores. Actúa como un puente H que proporciona control de velocidad y rotación del motor mediante PWM (modulación de ancho de pulso).He leido que lo recomendable es comprar packs de cinco porque salen más económicos y tienes de repuesto por si se estropea por el uso, que al parecer suele ser un caso muy frecuente. En nuestro caso no creo que sea necesario.
 
 
 ![sensor ultrasonidos](https://github.com/user-attachments/assets/48ce2882-181b-4222-862f-62d08f6ef41d)
 ![sensor de distancia laser](https://github.com/user-attachments/assets/0381ffe2-8f17-41a1-b2cb-b42ef269cf76)
 
 
-**-Sensores de Distancia (Láser y Ultrasonidos)**: Los sensores de distancia son esenciales para detectar obstáculos y prevenir colisiones durante el desplazamiento del robot. Los sensores de láser, como el VL53L0X, son altamente precisos y tienen un alcance de detección corto pero confiable. Por otro lado, los sensores de ultrasonido ofrecen una mayor cobertura pero menos precisión que los de láser. Tanto los sensores láser como los ultrasonidos se conectan a los pines digitales del Arduino, lo cual hace que la integración sea más sencilla, y al juntar ambos tipos, como planeamos hacer, se logra una buena combinación de precisión y alcance
+**-Sensores de Distancia (Láser y Ultrasonidos)**: Los sensores de distancia son esenciales para detectar obstáculos y prevenir colisiones durante el desplazamiento del robot. Los sensores de láser, como el VL53L0X, son altamente precisos y tienen un alcance de detección corto pero preciso. Por otro lado, los sensores de ultrasonido ofrecen una mayor cobertura pero menos precisión que los de láser. Tanto los sensores láser como los ultrasonidos se conectan a los pines digitales del Arduino, lo cual hace que la integración sea más sencilla, y al juntar ambos tipos, como planeamos hacer, se logra un equilibrio entre precisión y alcance.
 
 ![pack-de-2-baterias-li-ion-18650-2400mah-37v](https://github.com/user-attachments/assets/630676de-b5b8-4d26-be37-59a526c30c9f)
 
-**-Baterías y Porta Baterías**: Para el suministro de energía, se emplean baterías del modelo 18650, las cuales son recargables y presentan una adecuada combinación entre capacidad y tamaño.Reciclar baterías de portátiles viejos es una alternativa económica y sostenible, lo cual resulta interesante.El soporte de baterías facilita una instalación segura y organizada, conectándose al Arduino mediante un interruptor para regular el encendido y apagado del sistema.
+**-Baterías y Porta Baterías**: Para el suministro de energía, se emplean baterías del tipo 18650, las cuales son recargables y presentan una adecuada combinación entre capacidad y tamaño. El soporte de baterías facilita una instalación segura y organizada, conectándose al Arduino mediante un interruptor para regular el encendido y apagado del sistema.
 
 ![voltimetro](https://github.com/user-attachments/assets/1efdb843-4632-4274-a111-10ac87f57a30)
 
