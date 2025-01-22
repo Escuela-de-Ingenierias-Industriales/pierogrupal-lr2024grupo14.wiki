@@ -1,5 +1,5 @@
 - [Presentación](1.-Presentación)
-- [Estudio de las Partes del Robot PIERO](2.-Estudio-de-las-Partes-del-Robot-PIERO)
+- [Estudio de las Partes del Robot PIERO](2.-Estudio-de-las-Partes-del-Robot-PIERO:-Dispositivos-y-Cableado)
 - [Interconexionado](3.-Interconexionado)
 - [Estudio de la Programación IDE del Arduino Mega](4.-Estudio-de-la-Programación-IDE-del-Arduino-Mega)
 - [Estudios Previos para el Desarrollo del Código](5.-Estudios-Previos-para-el-Desarrollo-del-Código)
